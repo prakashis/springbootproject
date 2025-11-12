@@ -1,0 +1,77 @@
+<html>
+	<head>
+		<title>Booking confirmation</title>
+		<script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+	</head>
+	
+	
+	<style>
+		#main{
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			flex-direction:column;
+		}
+		
+		button{
+			height:45px;
+			font-size:20px;
+			border:none;
+			background-color:red;
+			color:white;
+			border-radius:10px;
+			cursor: pointer;
+		}
+	</style>
+	
+	<body>
+		<div id="main">
+			<h1>Ticket Booking Confirmation</h1>
+			<h1>Booking details</h1>
+			
+			<h1 id="tname" th:text="${'Traveller Name: '+name}"></h1>
+			<h1 id="temail" th:text="${'Traveller Email: '+email}"></h1>
+			<h1 id="tsource" th:text="${'Source Station: '+source}"></h1>
+			<h1 id="tdestination" th:text="${'Destination Station: '+destination}"></h1>
+			<h1 id="tdate" th:text="${'Date: '+date}"></h1>
+			
+			<button onclick="downloadTicket()">Print ticket</button>
+		</div>
+		
+		
+		<script>
+			
+		
+			function downloadTicket(){
+				
+				let name = document.getElementById("tname").innerHTML
+				let email = document.getElementById("temail").innerHTML
+				let source = document.getElementById("tsource").innerHTML
+				let destination = document.getElementById("tdestination").innerHTML
+				let date = document.getElementById("tdate").innerHTML
+				
+				const {jsPDF} = window.jspdf;
+				const doc = new jsPDF();
+				
+				doc.text("Ticket Confirmation", 75, 40)
+				doc.text("-------------------------------------------------------------------------------------------", 10, 45)
+				doc.text(name, 30, 60)
+				doc.text(email, 30, 70)
+				doc.text(source, 30, 80)
+				doc.text(destination, 30, 90)
+				doc.text(date, 30, 100)
+				
+				doc.text("Have a happy journey", 75, 140)
+				doc.text("-------------------------------------------------------------------------------------------", 10,145)
+				
+				
+				doc.save("ticket.pdf");
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
